@@ -197,7 +197,7 @@ def cross_link_dashboard():
             },
         },
         "overall": {
-            "total_modules": 18,
+            "total_modules": 19,
             "plot_count": len(all_plots),
             "high_risk_total": sum(1 for r in all_risks if r.get("风险等级") == "高风险"),
             "medium_risk_total": sum(1 for r in all_risks if r.get("风险等级") == "中风险"),

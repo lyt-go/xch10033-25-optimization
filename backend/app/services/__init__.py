@@ -18,6 +18,7 @@ from app.services.tech_review import TechReviewService
 from app.services.enterprise_super import EnterpriseSuperService
 from app.services.public_disclose import PublicDiscloseService
 from app.services.data_summary import DataSummaryService
+from app.services.demolition_task import DemolitionTaskService
 from app.services.quality_control import QualityControlService
 from app.services.training_record import TrainingRecordService
 
@@ -40,6 +41,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "data_summary": DataSummaryService(),
     "quality_control": QualityControlService(),
     "training_record": TrainingRecordService(),
+    "demolition_task": DemolitionTaskService(),
 }
 
 

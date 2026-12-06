@@ -21,11 +21,20 @@ export type ModuleMeta = {
   metrics: string[]
 }
 
+export type RecoveryHint = {
+  reason: string
+  message: string
+  补测接续号?: string | null
+  续办模块?: string | null
+  续办动作?: string | null
+}
+
 export type PageResult = {
   items: EntryRow[]
   total: number
   page: number
   size: number
+  recovery?: RecoveryHint | null
 }
 
 export type ActionResult = {

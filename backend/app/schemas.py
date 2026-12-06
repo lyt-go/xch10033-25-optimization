@@ -13,6 +13,8 @@ class PageResult(BaseModel, Generic[T]):
     total: int
     page: int = 1
     size: int = 20
+    # 查询结果为空时由领域服务给出的失败恢复指引（空态诊断），无则省略。
+    recovery: dict[str, Any] | None = None
 
 
 class ActionResult(BaseModel):

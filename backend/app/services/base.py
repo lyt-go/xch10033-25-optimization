@@ -54,7 +54,7 @@ class BaseModuleService:
             if not str(values.get(field) or "").strip()
         ]
         if missing:
-            return None, missing
+            return None, [f"缺少必填字段：{'、'.join(missing)}"]
         rows = store.rows(self.MODULE)
         entry = {"id": max((int(row.get("id", 0)) for row in rows), default=0) + 1}
         entry.update({field: values.get(field) for field in self.LIST_FIELDS})
@@ -63,6 +63,14 @@ class BaseModuleService:
         entry["abnormal"] = False
         rows.append(entry)
         return entry, []
+
+    def recovery_hint(
+        self,
+        filters: dict[str, str] | None = None,
+        keyword: str | None = None,
+    ) -> dict[str, Any] | None:
+        """查询结果为空时的失败恢复指引；各模块按需覆盖，默认无指引。"""
+        return None
 
     def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
         with store.edit(self.MODULE):
